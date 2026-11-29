@@ -122,14 +122,14 @@
             </svg>
           </button>
           <a href="login.html">
-          <button type="button" id="bookmark-product" class="bookmark-product" aria-label="Save product"
-            aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            </svg>
-          </button>
-        </a>
+            <button type="button" id="bookmark-product" class="bookmark-product" aria-label="Save product"
+              aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+          </a>
         </div>
         <span class="product-category" id="product-category">PRODUCT CATEGORY</span>
         <h1 id="product-name">Product Name</h1>
@@ -306,7 +306,28 @@
 
       </div>
     </div>
+    <!-- Review Lightbox -->
+    <div id="review-lightbox" class="review-lightbox" role="dialog" aria-modal="true" aria-label="Customer review"
+      tabindex="-1" hidden>
+      <div class="review-lightbox-content">
 
+        <button type="button" id="close-review-lightbox" class="review-lightbox-close" aria-label="Close review">
+          &times;
+        </button>
+
+        <div class="review-lightbox-header">
+          <div>
+            <h3 id="lightbox-review-name"></h3>
+            <p id="lightbox-review-rating"></p>
+          </div>
+        </div>
+
+        <p id="lightbox-review-text"></p>
+
+        <img id="lightbox-review-image" alt="Customer review artwork" hidden>
+
+      </div>
+    </div>
   </main>
   <footer class="footer" id="about">
     <div class="footer-brand">

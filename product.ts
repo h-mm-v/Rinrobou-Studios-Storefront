@@ -499,6 +499,128 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateOrderButton();
 
+    const reviewLightbox = document.querySelector<HTMLElement>(
+        "#review-lightbox"
+    );
+
+    const reviewLightboxContent = document.querySelector<HTMLElement>(
+        ".review-lightbox-content"
+    );
+
+    const closeReviewButton = document.querySelector<HTMLButtonElement>(
+        "#close-review-lightbox"
+    );
+
+    let previousReviewFocus: HTMLElement | null = null;
+
+    function openReviewLightbox(review: ProductReview): void {
+        if (!reviewLightbox) return;
+
+        const name = document.querySelector<HTMLElement>(
+            "#lightbox-review-name"
+        );
+
+        const rating = document.querySelector<HTMLElement>(
+            "#lightbox-review-rating"
+        );
+
+        const text = document.querySelector<HTMLElement>(
+            "#lightbox-review-text"
+        );
+
+        const image = document.querySelector<HTMLImageElement>(
+            "#lightbox-review-image"
+        );
+
+        const reviewDate = new Date(review.date);
+
+        const formattedDate = Number.isNaN(reviewDate.getTime())
+            ? ""
+            : reviewDate.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+
+        if (name) {
+            name.textContent = review.name || "Anonymous";
+        }
+
+        if (rating) {
+            rating.textContent =
+                `★ ${Number(review.rating).toFixed(1)} / 5.0 · ${formattedDate}`;
+        }
+
+        if (text) {
+            text.textContent = review.text || "No written review.";
+        }
+
+        if (image) {
+            if (review.image) {
+                image.src = review.image;
+                image.hidden = false;
+            } else {
+                image.removeAttribute("src");
+                image.hidden = true;
+            }
+        }
+
+        previousReviewFocus = document.activeElement as HTMLElement | null;
+
+        reviewLightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        closeReviewButton?.focus();
+    }
+
+    function closeReviewLightbox(): void {
+        if (!reviewLightbox || reviewLightbox.hidden) return;
+
+        reviewLightbox.hidden = true;
+        document.body.style.overflow = "";
+        previousReviewFocus?.focus();
+    }
+
+    closeReviewButton?.addEventListener("click", closeReviewLightbox);
+
+    reviewLightbox?.addEventListener("click", (event) => {
+        if (event.target === reviewLightbox) {
+            closeReviewLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (!reviewLightbox || reviewLightbox.hidden) return;
+
+        if (event.key === "Escape") {
+            closeReviewLightbox();
+            return;
+        }
+
+        if (event.key === "Tab" && closeReviewButton) {
+            const focusable = Array.from(
+                reviewLightboxContent?.querySelectorAll<HTMLElement>(
+                    'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+                ) ?? []
+            );
+
+            if (focusable.length === 0) {
+                event.preventDefault();
+                closeReviewButton.focus();
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
 
     /* Product Reviews */
     function updateProductReviews(reviews: ProductReview[]): void {
@@ -649,7 +771,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 body.appendChild(imageContainer);
             }
 
-            card.append(header, body);
+            const readMore = document.createElement("button");
+            readMore.type = "button";
+            readMore.className = "review-read-more";
+            readMore.textContent = "Click to read full review";
+
+            readMore.addEventListener("click", () => {
+                openReviewLightbox(review);
+            });
+
+            card.append(header, body, readMore);
             reviewCards.appendChild(card);
         });
 
@@ -661,7 +792,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function updateReviewVisibility(): void {
             if (!reviewCards) return;
-            
+
             const cards = reviewCards.querySelectorAll<HTMLElement>(
                 ".review-card"
             );
