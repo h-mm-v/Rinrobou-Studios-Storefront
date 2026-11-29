@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* Licensing */
-    const basePrice = 65; // temp
+    let basePrice = 0;
 
     const contentLicense = document.querySelector<HTMLInputElement>(
         "#license-content"
@@ -721,6 +721,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const product: Product = await response.json();
             updateGallery(product.images);
+            basePrice = product.price;
+            updatePrice();
 
             document.querySelector<HTMLElement>("#product-name")!
                 .textContent = product.name;
