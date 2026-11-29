@@ -355,7 +355,7 @@
     background: transparent;
     border-radius: 0;
     text-align: left;
-    transform: translateY(-45px);
+    transform: translateY(-35px);
 }
 
 .product-page .product-category {
@@ -412,129 +412,59 @@
     margin-bottom: 15px;
 }
 
-.product-page .waitlist-card {
-    background: #31215e;
-    border: 1px solid #a35ac4;
-    border-radius: 12px;
-    padding: 18px;
-}
-
-.product-page .waitlist-card h3 {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    color: #dba3d9;
-    text-align: center;
-    margin: 0 0 18px;
-}
-
-.product-page .queue-label {
-    color: #dba3d9;
-    font-family: Georgia, serif;
-    font-size: 16px;
-}
-
-.product-page .queue-count {
-    font-size: 16px;
-    margin: 8px 0 22px;
-}
-
-.product-page .queue-count strong {
-    display: block;
-    font-size: 20px;
-}
-
-.product-page .waitlist-instruction {
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.product-page .terms-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px;
-    border: 1px solid #8d70ae;
-    border-radius: 8px;
-    font-size: 12px;
-}
-
-.product-page .terms-checkbox a {
-    color: white;
-    text-decoration: underline;
-}
-
-.product-page .join-waitlist {
-    width: 100%;
-    margin-top: 15px;
-    padding: 15px;
-    background: #cc83b6;
-    color: #20152f;
-    border: none;
-    border-radius: 30px;
-    font-size: 18px;
-    cursor: pointer;
-}
-
-.product-page .join-waitlist:disabled {
-    background: #59728a;
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-.product-page #waitlist-message {
-    font-size: 12px;
-    text-align: center;
-}
-
-.product-page [hidden] {
-    display: none !important;
-}
-
+.product-page .waitlist-card,
 .product-page .commissions-open-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 307px;
+    box-sizing: border-box;
+    padding: 18px;
     background: #31215e;
     border: 1px solid #a35ac4;
     border-radius: 12px;
-    padding: 18px;
     text-align: center;
 }
 
+.product-page .waitlist-card h3,
 .product-page .commissions-open-card h3 {
     font-family: Georgia, serif;
     font-size: 22px;
-    color: #f0a8e5;
-    margin: 0 0 20px;
+    font-weight: normal;
+    color: var(--pink);
+    margin: 0 0 14px;
 }
 
+.product-page .waitlist-card p,
 .product-page .commissions-open-card p {
     font-size: 14px;
     line-height: 1.6;
-    color: #f5efff;
-    margin: 0 0 12px;
+    color: var(--white);
+    margin: 0 0 10px;
 }
 
+.product-page .waitlist-card .terms-checkbox,
 .product-page .commissions-open-card .terms-checkbox {
-    margin-top: 15px;
-    text-align: left;
-}
-
-.product-page .order-now-button {
-    display: block;
     width: 100%;
-    margin-top: 25px;
+    margin-top: 40px;
+    text-align: left;
+    margin-bottom: 5px;
+}
+.product-page .order-now-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     padding: 15px;
-    background: #80DACB;
-    color: #20152f;
+    margin-top: 25px;
+    background: var(--mint);
+    color: var(--purple);
     border: none;
     border-radius: 30px;
     font-size: 18px;
-    text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.product-page .order-now-button:hover {
-    background: #e5a1d0;
 }
 
 .product-page .order-now-button.disabled {
@@ -543,11 +473,20 @@
     cursor: not-allowed;
 }
 
+.product-page .join-waitlist:hover:not(:disabled),
+.product-page .order-now-button:hover:not(.disabled) {
+    background: var(--pink);
+}
+
+.product-page [hidden] {
+    display: none !important;
+}
+
 .product-page .product-bottom {
     height: 545px;
     width: 100%;
     max-width: 1200px;
-    margin: 25px auto 0;
+    margin: 0px auto 0;
     padding: 20px;
     background-color: #382879;
     background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px,
@@ -639,7 +578,6 @@
     margin: 0;
 }
 
-/* Description Image */
 .product-page .description-image-container {
     position: relative;
     justify-self: end;
@@ -664,7 +602,6 @@
     border-radius: 50%;
 }
 
-/* Details Tab */
 .product-page .product-details-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);

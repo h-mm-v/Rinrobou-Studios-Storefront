@@ -222,6 +222,14 @@ app.get("/checkout/checkout.css", (_req, res) => {
     res.sendFile(path.join(projectRoot, "checkout", "checkout.css"));
 });
 
+app.get("/commission/commission.html", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "commission", "commission.html"));
+});
+
+app.get("/commission/commission.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "commission", "commission.css"));
+});
+
 app.listen(PORT, "127.0.0.1", () => {
     console.log(
         `Product page running at http://localhost:${PORT}`

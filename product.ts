@@ -460,15 +460,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* Commission Terms */
-    const commissionCheckbox =
-        document.querySelector<HTMLInputElement>(
-            "#accept-commission-terms"
-        );
+    const commissionCheckbox = document.querySelector<HTMLInputElement>(
+        "#accept-commission-terms"
+    );
 
-    const orderButton =
-        document.querySelector<HTMLAnchorElement>(
-            "#order-now"
-        );
+    const orderButton = document.querySelector<HTMLAnchorElement>(
+        "#order-now"
+    );
 
     function updateOrderButton(): void {
         if (!commissionCheckbox || !orderButton) return;
@@ -496,6 +494,65 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     updateOrderButton();
+
+    const joinWaitlistButton = document.querySelector<HTMLAnchorElement>(
+        "#join-waitlist"
+    );
+    
+    const waitlistCheckbox = document.querySelector<HTMLInputElement>(
+        "#accept-terms"
+    );
+
+    function updateWaitlistButton(): void {
+        if (!joinWaitlistButton || !waitlistCheckbox) return;
+
+        const accepted = waitlistCheckbox.checked;
+
+        joinWaitlistButton.setAttribute(
+            "aria-disabled",
+            String(!accepted)
+        );
+
+        joinWaitlistButton.tabIndex = accepted ? 0 : -1;
+        joinWaitlistButton.classList.toggle("disabled", !accepted);
+    }
+
+    waitlistCheckbox?.addEventListener("change", updateWaitlistButton);
+
+    joinWaitlistButton?.addEventListener("click", (event) => {
+        if (!waitlistCheckbox?.checked) {
+            event.preventDefault();
+        }
+    });
+
+    updateWaitlistButton();
+
+    /* Commission Availability */
+    function updateCommissionStatus(waitlistActive: boolean): void {
+        const waitlistCard = document.querySelector<HTMLElement>(
+            "#waitlist-card"
+        );
+
+        const joinWaitlistButton = document.querySelector<HTMLButtonElement>(
+            "#join-waitlist"
+        );
+
+        const commissionsOpenCard = document.querySelector<HTMLElement>(
+            "#commissions-open-card"
+        );
+
+        if (waitlistCard) {
+            waitlistCard.hidden = !waitlistActive;
+        }
+
+        if (joinWaitlistButton) {
+            joinWaitlistButton.hidden = !waitlistActive;
+        }
+
+        if (commissionsOpenCard) {
+            commissionsOpenCard.hidden = waitlistActive;
+        }
+    }
 
     const reviewLightbox = document.querySelector<HTMLElement>(
         "#review-lightbox"
@@ -995,6 +1052,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateGallery(product.images);
             basePrice = product.price;
             updatePrice();
+            updateCommissionStatus(product.waitlistActive);
 
             document.querySelector<HTMLElement>("#product-name")!
                 .textContent = product.name;
