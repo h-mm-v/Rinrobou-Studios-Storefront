@@ -13,6 +13,7 @@ interface Product {
     category: string | null;
     price: number;
     waitlistActive: boolean;
+    waitlistCount: number;
     images: string[];
     details: string[];
     reviews: ProductReview[];
@@ -498,7 +499,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const joinWaitlistButton = document.querySelector<HTMLAnchorElement>(
         "#join-waitlist"
     );
-    
+
     const waitlistCheckbox = document.querySelector<HTMLInputElement>(
         "#accept-terms"
     );
@@ -528,7 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateWaitlistButton();
 
     /* Commission Availability */
-    function updateCommissionStatus(waitlistActive: boolean): void {
+    function updateCommissionStatus(waitlistActive: boolean, waitlistCount: number): void {
         const waitlistCard = document.querySelector<HTMLElement>(
             "#waitlist-card"
         );
@@ -541,6 +542,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "#commissions-open-card"
         );
 
+        const queueCount = document.querySelector<HTMLElement>(
+            "#waitlist-count"
+        );
+
         if (waitlistCard) {
             waitlistCard.hidden = !waitlistActive;
         }
@@ -551,6 +556,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (commissionsOpenCard) {
             commissionsOpenCard.hidden = waitlistActive;
+        }
+
+        if (queueCount) {
+            queueCount.textContent =
+                `${waitlistCount} ${waitlistCount === 1 ? "customer" : "customers"}`;
         }
     }
 
@@ -1052,7 +1062,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateGallery(product.images);
             basePrice = product.price;
             updatePrice();
-            updateCommissionStatus(product.waitlistActive);
+            updateCommissionStatus(product.waitlistActive, product.waitlistCount);
 
             document.querySelector<HTMLElement>("#product-name")!
                 .textContent = product.name;

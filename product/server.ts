@@ -14,6 +14,7 @@ interface ProductRow extends RowDataPacket {
     Category: string | null;
     Price: string;
     Waitlist_Active: number;
+    Waitlist_Count: number;
 }
 
 app.get("/api/products/:id", async (req, res) => {
@@ -31,7 +32,8 @@ app.get("/api/products/:id", async (req, res) => {
                 Product_Name,
                 Category,
                 Price,
-                Waitlist_Active
+                Waitlist_Active,
+                Waitlist_Count
              FROM Product
              WHERE Product_ID = ?`,
             [productId]
@@ -80,6 +82,7 @@ app.get("/api/products/:id", async (req, res) => {
             category: product.Category,
             price: Number(product.Price),
             waitlistActive: Boolean(product.Waitlist_Active),
+            waitlistCount: Number(product.Waitlist_Count ?? 0),
 
             images: images.map(row => row.Image_Path),
             details: details.map(row => row.Detail_Text),
