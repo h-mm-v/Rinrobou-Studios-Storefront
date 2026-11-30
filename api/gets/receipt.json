@@ -1,0 +1,15 @@
+{
+    
+    "OrderId": "1",
+    "Orderdate" : "2026-11-25",
+    "type": "print",
+    "name":" Customer Name",
+    "email":"CustomerEmail@gmail.com",
+    "phoneNumber": "123-456-7890",
+    "Shipping address": "123 Street street",
+    "Billing address": "123 Street street",
+    "ProductName": "Product Name",
+    "Subtotal": "$00.00",
+    "Payment": "******1234 : VISA",
+    "status": "Ordered" 
+}

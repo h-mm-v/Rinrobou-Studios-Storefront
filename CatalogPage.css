@@ -1,0 +1,215 @@
+.CatalogPage{
+    display: flex;
+    flex-direction: column;
+    height:100dvh;
+    width: 100%;
+}
+.UpperEditBox{
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    gap: 5dvw;
+    padding: 10px;
+}
+.LowerEditBox{
+    display: flex;
+    flex-direction: column;
+    flex-wrap:wrap;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    
+    
+    flex: 11;
+    
+    background-color: rgba(86, 74, 88, 0.253);
+    padding: 2dvh;
+
+}
+.LowerEditBox::-webkit-scrollbar{
+    width: 0.7vw;
+}
+.LowerEditBox::-webkit-scrollbar-thumb{
+    border-radius: 8px;
+    background-color: rgba(212, 212, 212, 0.082);
+    border: 2px solid rgb(53, 52, 52);
+    
+}
+.LowerEditBox::-webkit-scrollbar-track{
+    border-radius: 8px;
+    background-color: rgba(31, 28, 31, 0);
+}
+
+
+.RowContainer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap:wrap;
+    gap: 2dvw;
+    align-items: flex-start;
+    
+}
+.ColumnContainer{
+    
+    border: 2px gray solid;
+    width: 20.25dvw;
+    height: 65dvh;
+}
+
+.EditPageBox{
+    
+    display: flex;
+    align-items: center;
+    padding-left: 1dvw;
+    max-width: 10dvw;
+
+    flex-grow: 2;
+    border-radius: 5px;
+    background: rgba(153, 127, 226, 0.54);
+}
+.EditSearchBar{
+    padding-left: 1dvw;
+    display: flex;
+    align-items: center;
+    flex-grow: 2;
+    border-radius: 5px;
+    background: rgba(104, 101, 112, 0.54);
+}
+.EditLayoutButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 10dvw;
+    flex-grow: 1;
+    border-radius: 5px;
+    background: rgba(153, 127, 226, 0.54);
+}
+
+
+.CreateCatalogCard{
+    
+    background-color: rgb(145, 101, 156);
+    width: 20.25dvw;
+    height: 65dvh;
+    color:white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    
+}
+.CatalogCard{
+    
+    background-color: rgb(145, 101, 156);
+    width: 20.25dvw;
+    height: 65dvh;
+    color:white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    gap: 2px;
+    
+}
+.CatalogName{
+    width: 80%;
+    height: 15%;
+    margin-top: 1%;
+    border-radius: 8px;
+    
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(49, 42, 75);
+}
+.CatalogImage{
+    width:90%;
+    height:55%;
+    border-radius: 8px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(36, 48, 88);
+}
+.CatalogDescriptionBox{
+    width:90%;
+    height: 20%;
+    border-radius: 8px;
+    padding: 2%;
+    background-color: grey;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.CatalogTag{
+    display: flex;
+    padding-left: 2%;
+    padding-right: 2%;
+    border-radius: 8px;
+    align-items: center;
+    height: 3dvh;
+    background-color: rgb(20, 58, 45);
+
+}
+.CatalogCreateButton{
+   
+    width: 30%;
+    height: 20%;
+    background-color: grey;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Create-EditCatalogItemPanel{
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3%;
+    visibility: hidden;
+}
+.CardLeftEdit{
+    
+    width:60%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3%;
+}
+.CardRightEdit{
+    
+    display: flex;
+    flex-direction: column;
+
+    flex-wrap: wrap;
+    gap: 3%;
+}
+.CardEditName{
+    
+    width: 40%;
+    height: 5dvh;
+    background-color: rgb(70, 53, 70);
+    
+}
+.CardEditPrice{
+    
+    width: 10dvw;
+    height: 5dvh;
+    background-color: rgb(70, 53, 70);
+}
+.CardEditPictures{
+    width:100%;
+    height:5dvh;
+    background-color: rgb(70, 53, 70);
+}
+.CardEditDescription{
+    flex:1;
+    width: 100%;
+    height:20dvh;
+    background-color: rgb(70, 53, 70);
+}

@@ -1,7 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
-import type { ReactNode } from "react";
 import Commissions from "./adminpages/Commissions";
 import Catalog from "./adminpages/Catalog";
 import Inventory from "./adminpages/Inventory"
@@ -42,16 +40,18 @@ export default function AdminPanel(){
     return(
         <>
             <div className="AdminLayout">
-                <Sidebar onPanelChange={setActivePanel}/>
+                <div className="modal" id="modal"></div>
 
-                <main className="mainAdminPanel">
+                    <Sidebar onPanelChange={setActivePanel}/>
+
+                    <main className="mainAdminPanel">
                     {activePanel === "Welcome" && <Welcome />}
                     {activePanel === "Commissions" && <Commissions />}
                     {activePanel === "Catalog" && <Catalog />}
                     {activePanel === "Inventory" && <Inventory />}
                     {activePanel === "Processing" && <Processing />}
                     {activePanel === "Analytics" && <Analytics />}
-                </main>
+                    </main>
             </div>
         
         </>

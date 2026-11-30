@@ -1,0 +1,61 @@
+
+.OrderContainer{
+    display: flex;
+    flex-direction: column;
+    padding: 1dvw;
+}
+
+.OrderSearchBar{
+    display: flex;
+    align-items: center;
+    height: 7dvh;
+    background-color: rgb(112, 112, 112);
+    border: 2px solid cadetblue;
+    border-radius: 25px;
+    width: 50dvw;
+    
+    margin-bottom: 1dvh;
+}
+
+.OrderPanel{
+    margin-top: 1dvh;
+    display: flex;
+    gap: 1dvw;
+}
+.OrderSort{
+    display: flex;   
+    flex-direction: column;
+    
+    background-color: rgb(77, 66, 75); 
+    
+    height: 85dvh;
+    width: 50dvw;
+}
+.OrderReceipt{
+    display: flex;
+    padding: 2dvw;
+    height: 85dvh;
+    width: 49dvw;
+    background-color: rgb(77, 66, 75); 
+}
+.OrderItemBar{
+    text-align: left;
+    background-color: rgb(87, 81, 110);
+    width: 100%;
+    height: 20dvh;
+    margin-bottom: 1dvh;
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+    justify-content: space-evenly;
+}
+
+.OrderSortBarInner{
+    font-size: 20px;
+    padding: 5px;
+    width: 15dvw;
+    color: white;
+}
+.OrderReceipt{
+    font-size: 20px;
+}

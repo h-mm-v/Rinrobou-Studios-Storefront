@@ -1,0 +1,81 @@
+.AnalyticsPanel{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding:1%;
+    height: 100%;
+    gap: 1%;
+    font-size: 30px;
+    color:white;
+}
+.UpperAnalyticsPanel{
+    display: flex;
+    flex-direction: row;
+    gap: 2dvw;
+    width: 100%;
+    flex: 3;
+}.LowerAnalyticsPanel{
+    display: flex;
+    flex-direction: row;
+    
+    flex: 1;
+}
+.graph{
+    font-size: 20px;
+    width: 90%;
+    height: 90%;
+    color: black;
+}
+.AnalyticsGraphPanel{
+    padding: 1dvw;
+    flex: 3;
+    background-color: rgb(178, 157, 180);
+    height: 100%;
+}
+.AnalyticsGraph{
+    flex: 1;
+    height: 100%;
+    
+}
+.AnalysticsCustomerVisibility{
+    text-align: center;
+    flex:1;
+    padding:1%;
+    background-color: rgb(80, 61, 105);
+    height: 100%;
+}
+.AnalyticsCustomerLog{
+    background-color: rgb(53, 41, 68);
+    padding-top: 1%;
+    font-size: 20px;
+    flex: 1;
+    height: 90%;
+}
+.AnalyticsIncome{
+    padding:1%;
+    font-size: 30px;
+    color:white;
+}
+.AnalyticsIncomeInner{
+    font-size: 25px;
+    padding: 10px;
+    width: 15dvw;
+    color: white;
+}
+.Earnings{
+    padding: 1dvw;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(152, 97, 129, 0.434);
+    font-size: 40px;
+}
+.LogEntry{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(72, 26, 72);
+    height: 9%;
+}

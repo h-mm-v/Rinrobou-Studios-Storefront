@@ -1,0 +1,232 @@
+.CommissionsPage{
+    display: flex;
+    flex-direction: column;
+    height: 98dvh;
+    padding: 0.5dvb;
+    width: 100%;
+    margin-top: 1dvh;
+}
+.CommissionEntry{
+    margin-top: 2px;
+    padding: 2px;
+    max-width: 100%;
+    height: 18dvh;
+    background-color: rgb(134, 78, 134);
+    font-size: clamp(0.5rem, 5cqw, 1.15rem);
+    overflow: hidden;
+    position:relative;
+}
+.CommissionButton{
+    font-size: 100%;
+    width: 100%;
+    
+    
+    text-align: left;
+    cursor: pointer;
+}
+.Title{
+    text-align: center;
+    font-size: 20px;
+}
+.commID{
+    position: absolute;
+    top: 0;
+    right: 2px;
+}
+.DateOrdered{
+    position: absolute;
+    bottom: 0;
+    right: 2px;
+}
+.Description{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.SearchBar{
+    display: flex;
+    align-items: center;
+    height: 10dvh;
+    background-color: rgb(112, 112, 112);
+    border: 2px solid cadetblue;
+    border-radius: 25px;
+    width: 100%;
+    padding-left: 10px;
+    flex: 1;
+    margin-bottom: 1dvh;
+}
+.CommissionsFilter{
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 1dvw;
+    margin-bottom: 1dvh;
+}
+.CommissionTag{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    height: 100%;
+    width: 12dvw;
+    font-size: clamp(0.75rem, 0.5vw + 0.9rem, 1rem);
+    cursor: pointer;
+    background-color: rgba(128, 115, 131, 0.527);
+    border: 1px solid rgb(145, 145, 145);
+    border-radius: 16px;
+    transition: transform 0.2s ease-in-out;
+}
+.CommissionTag:hover{
+    transform: scale(1.02);
+}
+.CommissionsLower{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height:80vh;
+    
+}
+.FilterButton{
+    display: flex;
+    align-items: center;
+    padding-left: 0.5dvw;
+    height: 5dvh;
+    width: 8dvw;
+    margin-left: 0.5dvw;
+    border-radius: 8px;
+    font-size: 75%;
+    background-color: rgb(61, 66, 70);
+}
+.viewCommissionType{
+    
+    
+    flex: 2;
+    flex-direction: column;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    background-color: rgba(117, 117, 117, 0.475);
+    border: 2px solid;
+    border-color: rgb(82, 82, 82);
+    border-radius: 8px;
+    width: inherit;
+    
+}
+.viewCommissionType::-webkit-scrollbar{
+    width: 0.7vw;
+}
+.viewCommissionType::-webkit-scrollbar-thumb{
+    border-radius: 8px;
+    background-color: rgba(212, 212, 212, 0.333);
+    border: 2px solid rgb(53, 52, 52);
+    
+}
+.viewCommissionType::-webkit-scrollbar-track{
+    border-radius: 8px;
+    background-color: rgba(31, 28, 28, 0);
+}
+
+.CommissionInfo{
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    flex: 3;
+    margin-left: 0.5dvw;
+    
+    background-color: rgba(117, 117, 117, 0.518);
+    border: 2px solid;
+    border-color: rgb(82, 82, 82);
+    border-radius: 8px;
+}
+.CommissionInfo::-webkit-scrollbar{
+    width: 0.7vw;
+}
+.CommissionInfo::-webkit-scrollbar-thumb{
+    border-radius: 8px;
+    background-color: rgba(212, 212, 212, 0.333);
+    border: 2px solid rgb(53, 52, 52);
+    
+}
+.CommissionInfo::-webkit-scrollbar-track{
+    border-radius: 8px;
+    background-color: rgba(94, 94, 94, 0);
+}
+
+
+
+.CommissionInfoUpper{
+    display: flex;
+    flex: 1;
+    
+    flex-direction: column;
+    
+    width: 100%;
+    height: 50dvh;
+}
+.CommissionEntryTitles{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    
+}
+.DescriptionBox{
+    display: flex;
+    flex: 6;
+    padding: 5px;
+    width: 100%;
+    font-size: (0.75rem, 0.5vw + 0.9rem, 1rem);
+    background-color: rgb(65, 61, 61);
+    
+}
+
+
+.CommissionInfoLower{
+    margin-top: 1dvh;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    
+    align-items: center;
+    border: 2px black 
+}
+.UploadBox{
+    width: 45dvw;
+    height: 45dvw;
+    background-color: rgba(43, 43, 43, 0.333);
+    align-items: center;
+    justify-content: center;
+}
+.CommissionAcceptanceBoxes{
+    
+    display: flex;
+    flex: 1;
+    justify-content: space-evenly;
+    height: 100%;
+}
+.commbox{
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    
+    height: 10dvh;
+    width: 30dvh;
+    border-radius: 8px;
+    background-color: rgb(43, 41, 41);
+}
+.upBoxBuffer{
+    
+    display: flex;
+    width: 100%;
+    flex: 2;
+    align-items: center;
+    justify-content: center;
+}
+.commBoxBuffer{
+    margin-top: 1dvh;
+    display: flex;
+    gap: 2dvw;
+    flex: 1;
+}
