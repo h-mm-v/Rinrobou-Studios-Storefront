@@ -14,6 +14,7 @@ interface ProductRow extends RowDataPacket {
     Category: string | null;
     Price: string;
     Waitlist_Active: number;
+    Waitlist_Count: number;
 }
 
 app.get("/api/products/:id", async (req, res) => {
@@ -31,7 +32,8 @@ app.get("/api/products/:id", async (req, res) => {
                 Product_Name,
                 Category,
                 Price,
-                Waitlist_Active
+                Waitlist_Active,
+                Waitlist_Count
              FROM Product
              WHERE Product_ID = ?`,
             [productId]
@@ -80,6 +82,7 @@ app.get("/api/products/:id", async (req, res) => {
             category: product.Category,
             price: Number(product.Price),
             waitlistActive: Boolean(product.Waitlist_Active),
+            waitlistCount: Number(product.Waitlist_Count ?? 0),
 
             images: images.map(row => row.Image_Path),
             details: details.map(row => row.Detail_Text),
@@ -122,10 +125,6 @@ app.get("/product.css", (_req, res) => {
     res.sendFile(path.join(projectRoot, "product.css"));
 });
 
-app.get("/style.css", (_req, res) => {
-    res.sendFile(path.join(projectRoot, "style.css"));
-});
-
 app.get("/product.ts", async (_req, res) => {
     try {
         const source = await fs.readFile(
@@ -163,6 +162,76 @@ app.use(
         }
     )
 );
+
+app.get("/terms-of-service.html", (_req, res) => {
+    res.sendFile(
+        path.join(projectRoot, "terms-of-service.html")
+    );
+});
+
+app.get("/terms-of-service.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "terms-of-service.css"));
+});
+
+app.get("/catalog.html", (_req, res) => {
+    res.sendFile(
+        path.join(projectRoot, "catalog.html")
+    );
+});
+
+app.get("/homepage.html", (_req, res) => {
+    res.sendFile(
+        path.join(projectRoot, "homepage.html")
+    );
+});
+
+app.get("/homepage~stylesheet.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "homepage~stylesheet.css"));
+});
+
+app.get("/portfolio.html", (_req, res) => {
+    res.sendFile(
+        path.join(projectRoot, "portfolio.html")
+    );
+});
+
+app.get("/style.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "style.css"));
+});
+
+app.get("/src/pages/AboutUsPage.html", (_req, res) => {
+    res.sendFile(
+        path.join(projectRoot, "src", "pages", "AboutUsPage.html")
+    );
+});
+
+app.get("/login.html", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "login.html"));
+});
+
+app.get("/login.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "login.css"));
+});
+
+app.get("/SearchResultsPage.html", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "SearchResultsPage.html"));
+});
+
+app.get("/checkout/checkout.html", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "checkout", "checkout.html"));
+});
+
+app.get("/checkout/checkout.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "checkout", "checkout.css"));
+});
+
+app.get("/commission/commission.html", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "commission", "commission.html"));
+});
+
+app.get("/commission/commission.css", (_req, res) => {
+    res.sendFile(path.join(projectRoot, "commission", "commission.css"));
+});
 
 app.listen(PORT, "127.0.0.1", () => {
     console.log(
